@@ -2,15 +2,15 @@ name: Main CI short
 
 on:
   pull_request:
-    branches: [ master ]
-  workflow_dispatch:
+    branches: [master]
+  workflow_dispatch: null
 
 permissions:
   contents: read
 
 jobs:
   linter:
-    runs-on: Fedora
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         python: [python3.14]
@@ -19,25 +19,25 @@ jobs:
       - uses: actions/checkout@v4
       - run: make nox session=linter-${{ matrix.python }}
   repo:
-    runs-on: Linux
+    runs-on: puzl-ubuntu-latest
     steps:
       - run: sudo chown -R $USER:$USER $GITHUB_WORKSPACE
       - uses: actions/checkout@v4
       - run: make nox session=repo
   unit:
-    runs-on: Linux
+    runs-on: puzl-ubuntu-latest
     steps:
       - run: sudo chown -R $USER:$USER $GITHUB_WORKSPACE
       - uses: actions/checkout@v4
       - run: make nox session=unit
   docs:
-    runs-on: Linux
+    runs-on: puzl-ubuntu-latest
     steps:
       - run: sudo chown -R $USER:$USER $GITHUB_WORKSPACE
       - uses: actions/checkout@v4
       - run: make nox session=docs
   neutron:
-    runs-on: Fedora
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         python: [python3.9, python3.13]
@@ -46,31 +46,31 @@ jobs:
       - uses: actions/checkout@v4
       - run: make nox session=neutron
   integration:
-    runs-on: Linux
+    runs-on: puzl-ubuntu-latest
     steps:
       - run: sudo chown -R $USER:$USER $GITHUB_WORKSPACE
       - uses: actions/checkout@v4
       - run: sudo make nox session=integration
   process:
-    runs-on: Linux
+    runs-on: puzl-ubuntu-latest
     steps:
       - run: sudo chown -R $USER:$USER $GITHUB_WORKSPACE
       - uses: actions/checkout@v4
       - run: make nox session=process
   limits:
-    runs-on: Linux
+    runs-on: puzl-ubuntu-latest
     steps:
       - run: sudo chown -R $USER:$USER $GITHUB_WORKSPACE
       - uses: actions/checkout@v4
       - run: sudo make nox session=limits
   minimal:
-    runs-on: Linux
+    runs-on: puzl-ubuntu-latest
     steps:
       - run: sudo chown -R $USER:$USER $GITHUB_WORKSPACE
       - uses: actions/checkout@v4
       - run: sudo make nox session=minimal
   ci-self:
-    runs-on: Fedora
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         python: [python3.9, python3.14]
@@ -79,7 +79,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: make nox session=ci-self-${{ matrix.python }}
   fedora:
-    runs-on: Fedora
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         python: [python3.9, python3.14]
@@ -88,7 +88,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: sudo make nox session=linux-${{ matrix.python }}
   ubuntu:
-    runs-on: Ubuntu
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         python: [python3.10, python3.12]
@@ -97,7 +97,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: sudo make nox session=linux-${{ matrix.python }}
   fedora-core:
-    runs-on: Fedora
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         python: [python3.9, python3.14]
@@ -106,7 +106,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: sudo make nox session=core-${{ matrix.python }}
   ubuntu-core:
-    runs-on: Ubuntu
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         python: [python3.10, python3.12]
